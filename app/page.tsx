@@ -19,7 +19,7 @@ import ReactMarkdown from 'react-markdown';
 import DocumentTree from './components/DocumentTree';
 import PasswordGate from './components/PasswordGate';
 import SetupDiagnostics from './components/SetupDiagnostics';
-import SettingsModal, { loadSettings } from './components/SettingsModal';
+import SettingsModal, { loadSettings, saveSettings } from './components/SettingsModal';
 import type {
   ChatResponse,
   ChatSettings,
@@ -30,7 +30,7 @@ import type {
   Message,
   UploadResponse,
 } from './types';
-import { DEFAULT_SETTINGS } from './types';
+import { AVAILABLE_MODELS, DEFAULT_SETTINGS } from './types';
 import { summarizeUploads } from '@/lib/upload-summary';
 import {
   DESELECTED_KEY,
@@ -908,6 +908,23 @@ export default function Home() {
             >
               <MessageSquarePlus className="w-5 h-5 text-white group-hover:text-columbia-900" />
             </button>
+            <select
+              aria-label="Chat model"
+              title="Choose the AI model for chat answers"
+              value={settings.chat_model}
+              onChange={(event) => {
+                const nextSettings = { ...settings, chat_model: event.target.value };
+                saveSettings(nextSettings);
+                setSettings(nextSettings);
+              }}
+              className="min-w-0 max-w-32 shrink rounded-lg border border-columbia-200 bg-columbia-200 px-2 py-2 text-xs text-columbia-900 focus:outline-none focus:ring-2 focus:ring-white sm:text-sm"
+            >
+              {AVAILABLE_MODELS.map((model) => (
+                <option key={model.value} value={model.value}>
+                  {model.value}
+                </option>
+              ))}
+            </select>
             <button
               onClick={() => setSettingsOpen(true)}
               className="group shrink-0 p-2 hover:bg-columbia-200 rounded-lg transition-colors"

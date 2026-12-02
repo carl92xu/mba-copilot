@@ -14,6 +14,13 @@ test('a saved value overrides only its own setting', () => {
   assert.deepEqual(read(JSON.stringify({ top_k: 3 })), { ...DEFAULT_SETTINGS, top_k: 3 });
 });
 
+test('a selected chat model is saved and restored', () => {
+  const saved = settingsToStore({ ...DEFAULT_SETTINGS, chat_model: 'gpt-4o' }, DEFAULT_SETTINGS);
+
+  assert.deepEqual(saved, { chat_model: 'gpt-4o' });
+  assert.equal(read(JSON.stringify(saved)).chat_model, 'gpt-4o');
+});
+
 test('saving keeps only what differs from the defaults', () => {
   assert.deepEqual(settingsToStore({ ...DEFAULT_SETTINGS, top_k: 3 }, DEFAULT_SETTINGS), { top_k: 3 });
   assert.deepEqual(settingsToStore(DEFAULT_SETTINGS, DEFAULT_SETTINGS), {});

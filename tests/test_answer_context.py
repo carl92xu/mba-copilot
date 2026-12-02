@@ -39,6 +39,13 @@ def _chat(similar: list[dict[str, Any]], **settings: Any) -> tuple[Any, mock.Mag
     return response, answer
 
 
+def test_selected_chat_model_is_forwarded_to_answer_generation():
+    """The chat request's model setting selects the model used for its answer."""
+    _, answer = _chat([], chat_model="gpt-4o")
+
+    assert answer.call_args.kwargs["chat_model"] == "gpt-4o"
+
+
 def test_the_passages_slider_sets_how_many_passages_the_model_reads():
     """Settings' top_k is how many of the best passages go to the model."""
     similar = [_chunk(i, 0.9 - i * 0.01) for i in range(10)]
