@@ -6,7 +6,7 @@ import SessionProvider from './components/SessionProvider';
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
 
 export const metadata: Metadata = {
-  title: 'MBA Copilot',
+  title: 'MBA Copilot - Generative AI for Business (B8609)',
   description: 'Your personal AI assistant for MBA coursework',
 };
 
